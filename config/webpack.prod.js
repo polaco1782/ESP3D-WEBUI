@@ -36,6 +36,7 @@ module.exports = {
     },
     module: {
         rules: [
+            { test: /better-esp3d\.svg$/, type: "asset/inline" },
             {
                 test: /\.(sa|sc|c)ss$/,
                 use: [

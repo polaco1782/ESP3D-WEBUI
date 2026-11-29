@@ -62,6 +62,7 @@ module.exports = {
     ],
     module: {
         rules: [
+            { test: /better-esp3d\.svg$/, type: "asset/inline" },
             {
                 test: /\.(js|jsx)$/,
                 exclude: /(node_modules)/,

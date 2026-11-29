@@ -1,7 +1,9 @@
-# (better) ESP3D — WebUI 3.1 ![ESP3D-WEBUI](https://img.shields.io/badge/dynamic/json?label=Version&query=$.version&url=https://raw.githubusercontent.com/luc-github/ESP3D-WEBUI/refs/heads/3.1/info.json)
+# (better) ESP3D — Marlin WebUI 3.1.0.M2.2
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/badge/all_contributors-35-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
+
+<img src="images/better-esp3d.svg" alt="(better) ESP3D" width="80" height="80">
 
 ## A better ESP3D printer interface
 
@@ -23,7 +25,7 @@ The main UI remains a **single self-contained `index.html.gz`** with its HTML, C
 
 `preferences.json` stores editable settings separately so UI updates can preserve your choices. Optional camera and recovery pages are separate utilities, not dependencies of the main dashboard.
 
-See [installation and printing](docs/BETTER_ESP3D.md) for firmware requirements, build commands, limited-flash installation and control behavior. See [the UI review](docs/WEBUI_REVIEW.md) for implementation details and validation boundaries.
+See [installation and printing](docs/BETTER_ESP3D.md) for firmware requirements, build commands, limited-flash installation and control behavior. If the dashboard goes blank on an iPhone, see [WebSocket troubleshooting for proxied Wi-Fi](docs/BETTER_ESP3D.md#troubleshooting-a-blank-iphone-dashboard-behind-a-proxy). See [the UI review](docs/WEBUI_REVIEW.md) for implementation details and validation boundaries.
 
 ## Upstream project
 

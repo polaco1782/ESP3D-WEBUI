@@ -29,6 +29,8 @@ const AppLogo = ({
     height = "50px",
     color = "currentColor",
     bgcolor = "white",
+    defaultLogo,
+    alt = "(better) ESP3D",
 }) => {
     const { interfaceSettings } = useSettingsContext()
     if (
@@ -46,6 +48,8 @@ const AppLogo = ({
                 }}
             ></span>
         )
+    else if (defaultLogo)
+        return <img src={defaultLogo} alt={alt} style={{ width: height, height }} />
     else
         return (
             <svg

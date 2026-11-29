@@ -22,7 +22,7 @@
 import { Fragment, h } from "preact"
 import { useState, useEffect, useRef } from "preact/hooks"
 import { iconsFeather } from "../Images"
-import { iconsTarget, AppLogo, Target } from "../../targets"
+import { iconsTarget, AppLogo, Name, Target } from "../../targets"
 import { Link } from "../Router"
 import { T } from "../Translations"
 import {
@@ -50,7 +50,7 @@ import {
  */
 const defaultLinks = [
     {
-        label: <span class="better-brand"><span class="better-brand-mark">b</span><span><small>(better)</small> ESP3D</span></span>,
+        label: <span class="better-brand">{Name === "(better) ESP3D" ? <AppLogo height="38px" alt="" /> : <span class="better-brand-mark">b</span>}<span><small>(better)</small> ESP3D</span></span>,
         icon: null,
         href: "/about",
     },

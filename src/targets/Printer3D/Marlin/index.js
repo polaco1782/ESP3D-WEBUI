@@ -35,13 +35,15 @@ import {
     useTargetContextFn,
 } from "./TargetContext"
 import variablesTable from "./variablesTable"
-import { AppLogo } from "../../../components/Images/logo"
+import { AppLogo as TargetLogo } from "../../../components/Images/logo"
+import forkLogo from "../../../../images/better-esp3d.svg"
 import { Eye as WebUILogo } from "preact-feather"
 import { addObjectItem, removeObjectItem } from "../../../components/Helpers"
 
 const Target = "Marlin"
 const targetCategory = "Printer3D"
-const webUIbuild = "M2.1"
+const AppLogo = (props) => <TargetLogo {...props} defaultLogo={forkLogo} />
+const webUIbuild = "M2.2"
 const Name = "(better) ESP3D"
 const fwUrl = [
     "https://github.com/luc-github/ESP3D/tree/3.0",

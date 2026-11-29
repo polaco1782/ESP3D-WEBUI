@@ -79,6 +79,22 @@ On the deployment used for this review, the optional camera page was moved to SD
 
 During a stream, preparation and heating controls are disabled. The temperature summary shows the latest received readings; updates depend on printer reports while ESP3D owns the serial connection. Faults or unavailable status prevent starting another job.
 
+## Troubleshooting a blank iPhone dashboard behind a proxy
+
+If Safari or Chrome briefly shows the dashboard and then goes blank or reports **WebSocket connection error**, check the Wi-Fi proxy. The page loads over HTTP, then opens a separate WebSocket for live printer data. Look for `NONE_NONE/501` next to a request such as `GET ws://192.0.2.25:81/` in the Squid access log. In the confirmed case, Squid served the page but rejected the WebSocket request before it reached the ESP.
+
+On a network that uses automatic proxy configuration, send traffic for the printer IP directly to the ESP:
+
+1. Edit both proxy configuration files served by the router. On the affected OpenWrt router these were `/www/proxy.pac` and `/www/wpad.dat`.
+2. Add the following line at the **start** of `FindProxyForURL(url, host)` in each file, before the existing proxy rules. Replace the example IP with the address you use to open your printer.
+
+   ```javascript
+   if (host === "192.0.2.25") return "DIRECT";
+   ```
+
+3. On the iPhone, open **Settings → Wi-Fi**, tap **ⓘ** beside the connected network, and check that **Configure Proxy** is set to **Automatic**. A manually configured proxy ignores the PAC rules.
+4. Reconnect to Wi-Fi and reopen the dashboard using the printer IP. Confirm that it stays connected and shows live temperature readings. This exact-IP exception restored the dashboard on the affected iPhone.
+
 ## Validation
 
 - Production Marlin build and local print-workflow/polling regression checks passed.
